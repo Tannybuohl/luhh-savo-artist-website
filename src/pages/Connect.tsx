@@ -1,14 +1,49 @@
+import { useEffect, useRef } from 'react';
 import { PLATFORMS, TRACKS } from '../data/tracks';
 import { ExternalLink, MessageSquare, Shield, HelpCircle, Music, Radio } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Connect() {
+  const connectRef = useRef<HTMLDivElement>(null);
   const sweater = TRACKS.find(t => t.title === 'Sweater weather') || TRACKS[0];
   const stars = TRACKS.find(t => t.title === 'Stars') || TRACKS[1];
 
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion) return;
+
+      gsap.utils.toArray('.connect-card').forEach((card: any, i) => {
+        gsap.fromTo(
+          card,
+          { opacity: 0, y: 40, scale: 0.96 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.6,
+            delay: (i % 3) * 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
+    }, connectRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="space-y-24 pb-24 max-w-[1280px] mx-auto px-4 sm:px-6 pt-12">
+    <div ref={connectRef} className="space-y-24 pb-24 max-w-[1280px] mx-auto px-4 sm:px-6 pt-12">
       {/* SECTION 1: Header */}
-      <section className="bg-[#171514] border border-[#32302F] rounded-[8px] p-8 lg:p-12 space-y-4 text-center">
+      <section className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-8 lg:p-12 space-y-4 text-center shadow-2xl">
         <div className="inline-flex items-center gap-2 text-xs font-mono text-[#E8A33D] bg-[#1D1B1A] px-3 py-1 rounded-[4px] border border-[#32302F] mx-auto">
           <Radio className="w-3.5 h-3.5 animate-pulse" />
           <span>Official Communication Hub</span>
@@ -30,7 +65,7 @@ export default function Connect() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* BandLab */}
-          <div className="bg-[#171514] border border-[#E8A33D]/50 rounded-[8px] p-6 space-y-4">
+          <div className="connect-card bg-[#171514] border border-[#E8A33D]/50 rounded-[8px] p-6 space-y-4 shadow-xl hover:border-[#E8A33D] transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono bg-[#E8A33D]/10 text-[#E8A33D] px-2.5 py-1 rounded-[4px] border border-[#E8A33D]/30">Primary Hub</span>
               <Music className="w-5 h-5 text-[#E8A33D]" />
@@ -44,7 +79,7 @@ export default function Connect() {
               href={PLATFORMS.bandlab.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2.5 bg-[#E8A33D] hover:bg-[#d59333] text-[#0E0D0C] font-mono text-xs font-bold rounded-[4px] transition-colors flex items-center justify-center gap-2"
+              className="w-full py-2.5 bg-[#E8A33D] hover:bg-[#d59333] text-[#0E0D0C] font-mono text-xs font-bold rounded-[4px] transition-colors flex items-center justify-center gap-2 shadow"
             >
               <span>Visit BandLab Hub</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -52,7 +87,7 @@ export default function Connect() {
           </div>
 
           {/* Spotify */}
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4 shadow-xl hover:border-[#E8A33D]/50 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-[#CAC6C3] bg-[#1D1B1A] px-2.5 py-1 rounded-[4px]">Streaming</span>
               <ExternalLink className="w-4 h-4 text-[#CAC6C3]" />
@@ -74,7 +109,7 @@ export default function Connect() {
           </div>
 
           {/* Apple Music */}
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4 shadow-xl hover:border-[#E8A33D]/50 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-[#CAC6C3] bg-[#1D1B1A] px-2.5 py-1 rounded-[4px]">Streaming</span>
               <ExternalLink className="w-4 h-4 text-[#CAC6C3]" />
@@ -96,7 +131,7 @@ export default function Connect() {
           </div>
 
           {/* TikTok */}
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4 shadow-xl hover:border-[#E8A33D]/50 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-[#CAC6C3] bg-[#1D1B1A] px-2.5 py-1 rounded-[4px]">Social</span>
               <ExternalLink className="w-4 h-4 text-[#CAC6C3]" />
@@ -118,7 +153,7 @@ export default function Connect() {
           </div>
 
           {/* Instagram */}
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4 shadow-xl hover:border-[#E8A33D]/50 transition-all duration-300">
             <div className="flex items-center justify-between">
               <span className="text-xs font-mono text-[#CAC6C3] bg-[#1D1B1A] px-2.5 py-1 rounded-[4px]">Social</span>
               <ExternalLink className="w-4 h-4 text-[#CAC6C3]" />
@@ -142,7 +177,7 @@ export default function Connect() {
       </section>
 
       {/* SECTION 3: Direct Contact Policy */}
-      <section className="bg-gradient-to-r from-[#171514] to-[#1D1B1A] border border-[#32302F] rounded-[8px] p-8 lg:p-12 space-y-6 text-center">
+      <section className="connect-card bg-gradient-to-r from-[#171514] to-[#1D1B1A] border border-[#32302F] rounded-[8px] p-8 lg:p-12 space-y-6 text-center shadow-2xl">
         <div className="w-12 h-12 rounded-full bg-[#E8A33D]/10 border border-[#E8A33D]/30 flex items-center justify-center mx-auto text-[#E8A33D]">
           <MessageSquare className="w-6 h-6" />
         </div>
@@ -155,7 +190,7 @@ export default function Connect() {
             href={PLATFORMS.bandlab.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-3.5 bg-[#E8A33D] hover:bg-[#d59333] text-[#0E0D0C] font-mono text-xs font-bold rounded-[4px] transition-colors inline-flex items-center gap-2"
+            className="px-8 py-3.5 bg-[#E8A33D] hover:bg-[#d59333] text-[#0E0D0C] font-mono text-xs font-bold rounded-[4px] transition-colors inline-flex items-center gap-2 shadow-lg"
           >
             <span>Message on BandLab (@ngesavo)</span>
             <ExternalLink className="w-4 h-4" />
@@ -171,7 +206,7 @@ export default function Connect() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 flex items-center justify-between">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 flex items-center justify-between shadow-xl">
             <div className="space-y-1">
               <span className="text-xs font-mono text-[#E8A33D]">Released {sweater.date}</span>
               <h4 className="font-display text-xl font-700 text-[#F5F0ED]">{sweater.title}</h4>
@@ -187,7 +222,7 @@ export default function Connect() {
             </a>
           </div>
 
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 flex items-center justify-between">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 flex items-center justify-between shadow-xl">
             <div className="space-y-1">
               <span className="text-xs font-mono text-[#E8A33D]">Released {stars.date}</span>
               <h4 className="font-display text-xl font-700 text-[#F5F0ED]">{stars.title} (ft. {stars.collaborator})</h4>
@@ -213,21 +248,21 @@ export default function Connect() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-3">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-3 shadow-lg">
             <h4 className="font-display text-xl font-700 text-[#F5F0ED]">Tour Dates</h4>
             <p className="text-sm text-[#CAC6C3] leading-relaxed">
               No tour dates or live shows are currently published.
             </p>
           </div>
 
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-3">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-3 shadow-lg">
             <h4 className="font-display text-xl font-700 text-[#F5F0ED]">Merchandise</h4>
             <p className="text-sm text-[#CAC6C3] leading-relaxed">
               No official merch store or apparel is listed.
             </p>
           </div>
 
-          <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-3">
+          <div className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-3 shadow-lg">
             <h4 className="font-display text-xl font-700 text-[#F5F0ED]">Direct Inquiries</h4>
             <p className="text-sm text-[#CAC6C3] leading-relaxed">
               Use BandLab DM (@ngesavo). No public email or phone number is published.
@@ -237,7 +272,7 @@ export default function Connect() {
       </section>
 
       {/* SECTION 6: Footer Note */}
-      <section className="bg-[#171514] border border-[#32302F] rounded-[8px] p-8 text-center space-y-3">
+      <section className="connect-card bg-[#171514] border border-[#32302F] rounded-[8px] p-8 text-center space-y-3 shadow-xl">
         <Shield className="w-8 h-8 text-[#E8A33D] mx-auto" />
         <h3 className="font-display text-2xl font-700 text-[#F5F0ED]">Dallas, TX &mdash; Late-night on US-75 North</h3>
         <p className="text-xs font-mono text-[#CAC6C3]">

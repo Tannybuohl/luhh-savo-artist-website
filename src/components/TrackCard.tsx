@@ -14,7 +14,7 @@ export default function TrackCard({ track }: TrackCardProps) {
   const isCustomArtTrack = track.hasCustomArt || ['Stars', 'Fuck that', 'Leave em lonely', 'Bars -ngesavo', 'Halloween'].includes(track.title);
 
   return (
-    <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-5 hover:border-[#E8A33D]/50 transition-all duration-300 flex flex-col justify-between group">
+    <div className="reveal-card bg-[#171514] border border-[#32302F] rounded-[8px] p-5 hover:border-[#E8A33D] transition-all duration-400 transform hover:-translate-y-2 hover:shadow-[0_12px_40px_rgba(232,163,61,0.15)] flex flex-col justify-between group">
       <div>
         {/* Top Header / Visual Container */}
         <div className="relative aspect-video bg-[#1D1B1A] rounded-[6px] overflow-hidden mb-4 border border-[#32302F]">
