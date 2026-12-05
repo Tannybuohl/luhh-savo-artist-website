@@ -1,0 +1,6 @@
+{
+  "name": "Luhh Savo - Official Artist Website",
+  "description": "Official artist website for Luhh Savo, hip-hop vocalist and songwriter from Dallas, TX.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
