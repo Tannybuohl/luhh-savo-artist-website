@@ -93,7 +93,7 @@ export default function Connect() {
               <ExternalLink className="w-4 h-4 text-[#CAC6C3]" />
             </div>
             <h3 className="font-display text-2xl font-700 text-[#F5F0ED]">Spotify</h3>
-            <p className="text-xs font-mono text-[#CAC6C3]">Listed as: <span className="text-[#F5F0ED]">Nge savo</span></p>
+            <p className="text-xs font-mono text-[#CAC6C3]">Verified Artist: <span className="text-[#F5F0ED]">Luhh Savo</span></p>
             <p className="text-sm text-[#CAC6C3]">
               Official Spotify artist profile streaming select releases.
             </p>
@@ -137,7 +137,7 @@ export default function Connect() {
               <ExternalLink className="w-4 h-4 text-[#CAC6C3]" />
             </div>
             <h3 className="font-display text-2xl font-700 text-[#F5F0ED]">TikTok</h3>
-            <p className="text-xs font-mono text-[#CAC6C3]">Handle: <span className="text-[#E8A33D]">{PLATFORMS.tiktok.handle}</span> (Nickname: Ken)</p>
+            <p className="text-xs font-mono text-[#CAC6C3]">Handle: <span className="text-[#E8A33D]">{PLATFORMS.tiktok.handle}</span></p>
             <p className="text-sm text-[#CAC6C3]">
               {PLATFORMS.tiktok.followers} followers &middot; {PLATFORMS.tiktok.videos} videos.
             </p>

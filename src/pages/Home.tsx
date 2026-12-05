@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { TRACKS, PLATFORMS } from '../data/tracks';
+import { TRACKS, PLATFORMS, ARTIST_PROFILE_AVATAR } from '../data/tracks';
 import TrackCard from '../components/TrackCard';
-import { Play, ExternalLink, Shield, Radio, Flame, Heart, Compass, ArrowRight } from 'lucide-react';
+import { ExternalLink, Shield, Radio, Flame, Heart, Compass, ArrowRight, Calendar, Clock } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -74,19 +74,13 @@ export default function Home({ onRouteChange }: HomeProps) {
 
   return (
     <div ref={heroRef} className="space-y-24 pb-24">
-      {/* SECTION 1: Hero */}
+      {/* SECTION 1: Photo-Led Artist Hero */}
       <section className="relative pt-16 pb-20 px-4 sm:px-6 max-w-[1280px] mx-auto overflow-hidden">
         {/* Pulsing Amber Streetlight Glow */}
         <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#E8A33D]/15 rounded-full blur-[140px] pointer-events-none animate-pulse duration-3000" />
 
-        <div className="absolute top-10 right-10 opacity-10 pointer-events-none hidden lg:block">
-          <div className="w-64 h-64 border-4 border-[#E8A33D] rounded-full flex items-center justify-center">
-            <Shield className="w-32 h-32 text-[#E8A33D]" />
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-          <div className="lg:col-span-8 space-y-6">
+          <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
               <span className="bg-[#E8A33D] text-[#0E0D0C] font-mono text-xs px-3 py-1 rounded-[4px] font-bold tracking-wider flex items-center gap-1.5 shadow-[0_0_20px_rgba(232,163,61,0.4)]">
                 <Shield className="w-3.5 h-3.5" />
@@ -109,21 +103,6 @@ export default function Home({ onRouteChange }: HomeProps) {
               &ldquo;Mind of a hustler | heart if a thug&rdquo;
             </blockquote>
 
-            {/* Animated Equalizer Bar Visual in Hero */}
-            <div className="flex items-end gap-1 h-14 py-2 px-4 bg-[#171514]/90 border border-[#32302F] rounded-[8px] backdrop-blur-md w-fit shadow-xl">
-              {Array.from({ length: 22 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="w-1.5 bg-gradient-to-t from-[#6E1423] via-[#E8A33D] to-[#F5F0ED] rounded-full"
-                  style={{
-                    animation: `equalizer ${0.6 + (i % 6) * 0.25}s ease-in-out infinite alternate`,
-                    animationDelay: `${i * 0.05}s`,
-                    height: `${25 + (i * 11) % 70}%`
-                  }}
-                />
-              ))}
-            </div>
-
             <div className="flex flex-wrap items-center gap-4 pt-4">
               <a
                 href={PLATFORMS.bandlab.url}
@@ -131,8 +110,7 @@ export default function Home({ onRouteChange }: HomeProps) {
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 bg-[#E8A33D] hover:bg-[#d59333] text-[#0E0D0C] font-mono font-bold text-sm rounded-[4px] transition-colors flex items-center gap-2 shadow-[0_0_25px_rgba(232,163,61,0.4)]"
               >
-                <Play className="w-4 h-4 fill-current" />
-                <span>Listen on BandLab</span>
+                <span>BandLab Hub (@ngesavo)</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
               <button
@@ -145,31 +123,28 @@ export default function Home({ onRouteChange }: HomeProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-4">
-            <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-6 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#E8A33D]/10 blur-2xl pointer-events-none" />
-              <h3 className="font-display text-xl font-700 text-[#F5F0ED] uppercase tracking-wider border-b border-[#32302F] pb-3 flex items-center justify-between relative z-10">
-                <span>Verified Stats</span>
-                <Radio className="w-4 h-4 text-[#E8A33D] animate-pulse" />
-              </h3>
-
-              <div className="space-y-4 font-mono relative z-10">
-                <div className="flex items-center justify-between">
-                  <span className="text-[#CAC6C3] text-sm">BandLab Followers</span>
-                  <span className="text-2xl font-bold text-[#E8A33D]">128</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[#CAC6C3] text-sm">Catalog Tracks</span>
-                  <span className="text-2xl font-bold text-[#F5F0ED]">50</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-[#CAC6C3] text-sm">Primary Hub Since</span>
-                  <span className="text-sm font-bold text-[#F5F0ED]">Apr 2022</span>
-                </div>
+          {/* Real Artist Photo Tile (BandLab Profile Portrait) */}
+          <div className="lg:col-span-5">
+            <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4 shadow-2xl relative overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0E0D0C] via-transparent to-transparent opacity-60 z-10 pointer-events-none" />
+              <div className="aspect-square rounded-[6px] overflow-hidden border border-[#32302F] relative">
+                <img
+                  src={ARTIST_PROFILE_AVATAR}
+                  alt="Luhh Savo Portrait"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "https://song-file-cdn.bandlab.com/uploads/posts/18/8c/188c6e21-7ce0-ec11-b656-2818783151a1_preview.jpg";
+                  }}
+                />
               </div>
-
-              <div className="pt-4 border-t border-[#32302F] text-xs text-[#CAC6C3] relative z-10">
-                Official BandLab Handle: <span className="text-[#E8A33D] font-mono">@ngesavo</span>
+              <div className="flex items-center justify-between relative z-20 pt-2">
+                <div>
+                  <span className="font-display text-xl font-700 text-[#F5F0ED] block">Luhh Savo</span>
+                  <span className="text-xs font-mono text-[#E8A33D]">Dallas, TX &middot; 128 Followers</span>
+                </div>
+                <span className="bg-[#1D1B1A] border border-[#32302F] px-3 py-1 rounded-[4px] text-xs font-mono text-[#CAC6C3]">
+                  50 Tracks
+                </span>
               </div>
             </div>
           </div>
@@ -188,39 +163,43 @@ export default function Home({ onRouteChange }: HomeProps) {
         </div>
       </div>
 
-      {/* SECTION 2: Newest Music */}
+      {/* SECTION 2: Latest Release Spotlight ('Sweater weather' with large cover and inline player) */}
       <section className="reveal-section max-w-[1280px] mx-auto px-4 sm:px-6">
         <div className="flex items-end justify-between mb-8 pb-4 border-b border-[#32302F]">
           <div>
-            <span className="text-xs font-mono text-[#E8A33D] uppercase tracking-wider block mb-1">Latest Releases</span>
-            <h2 className="font-display text-3xl sm:text-4xl font-800 text-[#F5F0ED] tracking-wide">
-              Newest Additions
+            <span className="text-xs font-mono text-[#E8A33D] uppercase tracking-wider block mb-1">Newest Release &middot; 24 Nov 2026</span>
+            <h2 className="font-display text-3xl sm:text-5xl font-800 text-[#F5F0ED] tracking-wide">
+              Sweater Weather Spotlight
             </h2>
           </div>
-          <button
-            onClick={() => onRouteChange('music')}
-            className="text-xs font-mono text-[#CAC6C3] hover:text-[#E8A33D] transition-colors flex items-center gap-1"
-          >
-            <span>View All 50 Tracks</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <span className="text-xs font-mono text-[#E8A33D] bg-[#1D1B1A] px-3 py-1.5 rounded-[4px] border border-[#32302F]">
+            3.6K plays
+          </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <TrackCard track={featuredSweater} priority />
-          <TrackCard track={featuredStars} priority />
-        </div>
-      </section>
+        <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
+          <div className="lg:col-span-5 aspect-video lg:aspect-square bg-[#1D1B1A] rounded-[6px] overflow-hidden border border-[#32302F]">
+            <img
+              src={featuredSweater.coverUrl}
+              alt="Sweater weather cover"
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = ARTIST_PROFILE_AVATAR;
+              }}
+            />
+          </div>
 
-      {/* SECTION 3: Top Track Spotlight */}
-      <section className="reveal-section max-w-[1280px] mx-auto px-4 sm:px-6">
-        <div className="bg-gradient-to-r from-[#171514] to-[#1D1B1A] border border-[#32302F] rounded-[8px] p-8 lg:p-12 relative overflow-hidden shadow-2xl">
-          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-[#E8A33D]/5 pointer-events-none blur-3xl" />
-          
-          <div className="max-w-2xl relative z-10 space-y-6">
-            <div className="inline-flex items-center gap-2 bg-[#E8A33D]/10 text-[#E8A33D] px-3 py-1 rounded-[4px] border border-[#E8A33D]/30 text-xs font-mono">
-              <Flame className="w-3.5 h-3.5" />
-              <span>Top Track Spotlight</span>
+          <div className="lg:col-span-7 space-y-6">
+            <div className="flex items-center gap-3 font-mono text-xs text-[#CAC6C3]">
+              <span className="flex items-center gap-1 text-[#E8A33D]">
+                <Calendar className="w-3.5 h-3.5" />
+                {featuredSweater.date}
+              </span>
+              <span>·</span>
+              <span className="flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-[#E8A33D]" />
+                {featuredSweater.duration}
+              </span>
             </div>
 
             <h3 className="font-display text-4xl sm:text-5xl font-800 text-[#F5F0ED]">
@@ -228,25 +207,52 @@ export default function Home({ onRouteChange }: HomeProps) {
             </h3>
 
             <p className="text-[#CAC6C3] text-base leading-relaxed">
-              Released on {featuredSweater.date}, <span className="text-[#F5F0ED] font-semibold">{featuredSweater.title}</span> stands as a milestone release with <span className="text-[#E8A33D] font-mono font-bold">{featuredSweater.playsStr}</span> plays on BandLab. Recorded and produced in Dallas, TX.
+              Luhh Savo's newest single released on 24 Nov 2026. Recorded in Dallas, TX, bringing atmospheric vocals and raw melodic hip-hop energy.
             </p>
 
-            <div className="flex flex-wrap items-center gap-6 font-mono text-xs text-[#CAC6C3]">
-              <div>Duration: <span className="text-[#F5F0ED]">{featuredSweater.duration}</span></div>
-              <div>·</div>
-              <div>Revision ID: <span className="text-[#E8A33D]">{featuredSweater.revisionId.slice(0, 8)}...</span></div>
+            {/* Direct Inline BandLab Player - Always Mounted with no load button */}
+            <div className="rounded-[6px] overflow-hidden border border-[#32302F] bg-[#121110]">
+              <iframe
+                src={`https://www.bandlab.com/embed/?id=${featuredSweater.revisionId}`}
+                width="100%"
+                height="120"
+                allow="encrypted-media"
+                style={{ border: 0, width: '100%', height: '120px', background: '#121110' }}
+                title={featuredSweater.title}
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: Personal Story ("Mind of a hustler | heart if a thug") */}
+      <section className="reveal-section max-w-[1280px] mx-auto px-4 sm:px-6">
+        <div className="bg-gradient-to-r from-[#171514] to-[#1D1B1A] border border-[#32302F] rounded-[8px] p-8 lg:p-12 relative overflow-hidden shadow-2xl">
+          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-[#E8A33D]/5 pointer-events-none blur-3xl" />
+          
+          <div className="max-w-3xl relative z-10 space-y-6">
+            <div className="inline-flex items-center gap-2 bg-[#E8A33D]/10 text-[#E8A33D] px-3 py-1 rounded-[4px] border border-[#E8A33D]/30 text-xs font-mono">
+              <Flame className="w-3.5 h-3.5" />
+              <span>Artist Story & Identity</span>
             </div>
 
+            <blockquote className="font-display text-3xl sm:text-5xl font-700 text-[#F5F0ED] italic leading-tight">
+              &ldquo;Mind of a hustler | heart if a thug&rdquo;
+            </blockquote>
+
+            <p className="text-[#CAC6C3] text-base sm:text-lg leading-relaxed">
+              Based in Dallas, TX, hip-hop vocalist and songwriter Luhh Savo has built an uncompromising catalog of 50 verified tracks on BandLab since April 2022. Balancing relentless studio ambition with deep emotional vulnerability, his sound is forged in late-night sessions across North Dallas.
+            </p>
+
             <div className="pt-2">
-              <a
-                href={`https://www.bandlab.com/track/${featuredSweater.revisionId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-[#E8A33D] hover:bg-[#d59333] text-[#0E0D0C] font-mono font-bold text-xs rounded-[4px] transition-colors shadow-lg"
+              <button
+                onClick={() => onRouteChange('about')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#E8A33D] hover:bg-[#d59333] text-[#0E0D0C] font-mono font-bold text-xs rounded-[4px] transition-colors"
               >
-                <span>Play on BandLab</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+                <span>Read Full Biography & Timeline</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
