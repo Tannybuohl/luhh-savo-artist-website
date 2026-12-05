@@ -29,13 +29,25 @@ export default function Navbar({ currentRoute, onRouteChange }: NavbarProps) {
     { id: 'music', label: 'Music Catalog' },
     { id: 'about', label: 'About' },
     { id: 'connect', label: 'Connect' },
+    { id: 'book', label: 'Book' },
   ];
 
   const handleNavClick = (id: string, e: React.MouseEvent) => {
     e.preventDefault();
-    onRouteChange(id);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (id === 'book') {
+      if (currentRoute !== 'home') {
+        onRouteChange('home');
+        setTimeout(() => {
+          document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      } else {
+        document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      onRouteChange(id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -60,14 +72,14 @@ export default function Navbar({ currentRoute, onRouteChange }: NavbarProps) {
             return (
               <a
                 key={link.id}
-                href={`#/${link.id}`}
+                href={link.id === 'book' ? '#book' : `#/${link.id}`}
                 onClick={(e) => handleNavClick(link.id, e)}
                 className={`whitespace-nowrap shrink-0 transition-colors py-2 relative ${
                   isActive ? 'text-[#E8A33D] font-semibold' : 'text-[#CAC6C3] hover:text-[#F5F0ED]'
                 }`}
               >
                 {link.label}
-                {isActive && (
+                {isActive && link.id !== 'book' && (
                   <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#E8A33D]" />
                 )}
               </a>
@@ -113,7 +125,7 @@ export default function Navbar({ currentRoute, onRouteChange }: NavbarProps) {
             {navLinks.map((link) => (
               <a
                 key={link.id}
-                href={`#/${link.id}`}
+                href={link.id === 'book' ? '#book' : `#/${link.id}`}
                 onClick={(e) => handleNavClick(link.id, e)}
                 className={`py-2 px-3 rounded-[4px] transition-colors ${
                   currentRoute === link.id ? 'bg-[#282523] text-[#E8A33D]' : 'text-[#CAC6C3] hover:text-[#F5F0ED]'

@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Shield, Mic, PenTool, Calendar, Award, Radio } from 'lucide-react';
-import { PLATFORMS } from '../data/tracks';
+import { PLATFORMS, ARTIST_PROFILE_AVATAR, STARS_COVER_URL } from '../data/tracks';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -8,6 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
   const aboutRef = useRef<HTMLDivElement>(null);
+  const [avatarSrc, setAvatarSrc] = useState(ARTIST_PROFILE_AVATAR);
+  const [avatarErrorStep, setAvatarErrorStep] = useState(0);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -58,18 +60,32 @@ export default function About() {
     return () => ctx.revert();
   }, []);
 
+  const handleAvatarError = () => {
+    if (avatarErrorStep === 0) {
+      setAvatarErrorStep(1);
+      setAvatarSrc(STARS_COVER_URL);
+    } else {
+      setAvatarErrorStep(2);
+    }
+  };
+
   return (
     <div ref={aboutRef} className="space-y-24 pb-24 max-w-[1280px] mx-auto px-4 sm:px-6 pt-12">
       {/* SECTION 1: Profile Hero */}
       <section className="reveal-section grid grid-cols-1 lg:grid-cols-12 gap-12 items-center bg-[#171514] border border-[#32302F] rounded-[8px] p-8 lg:p-12 shadow-2xl">
-        <div className="lg:col-span-5 aspect-square bg-[#1D1B1A] border border-[#32302F] rounded-[8px] flex flex-col items-center justify-center p-8 text-center relative overflow-hidden group">
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0D0C]/80 via-transparent to-transparent" />
-          <div className="relative z-10 space-y-4">
-            <div className="w-20 h-20 rounded-full bg-[#E8A33D]/10 border border-[#E8A33D]/30 flex items-center justify-center mx-auto text-[#E8A33D] shadow-[0_0_20px_rgba(232,163,61,0.2)]">
-              <Radio className="w-10 h-10" />
-            </div>
-            <h2 className="font-display text-4xl font-800 text-[#F5F0ED]">LUHH SAVO</h2>
-            <p className="font-mono text-xs text-[#E8A33D]">BandLab @ngesavo</p>
+        <div className="lg:col-span-5 aspect-square bg-[#1D1B1A] border border-[#32302F] rounded-[8px] flex flex-col items-center justify-center relative overflow-hidden group">
+          {avatarErrorStep < 2 ? (
+            <img
+              src={avatarSrc}
+              alt="Luhh Savo Portrait"
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              onError={handleAvatarError}
+            />
+          ) : null}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
+          <div className="relative z-10 space-y-2 p-6 text-center mt-auto">
+            <h2 className="font-display text-4xl font-800 text-[#F5F0ED] tracking-wide">LUHH SAVO</h2>
+            <p className="font-mono text-xs text-[#E8A33D]">Dallas, TX &middot; Vocalist</p>
           </div>
         </div>
 

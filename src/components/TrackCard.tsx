@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Track } from '../data/tracks';
-import { ExternalLink, Calendar, Clock, User, Disc } from 'lucide-react';
+import { Track, ARTIST_PROFILE_AVATAR, STARS_COVER_URL } from '../data/tracks';
+import { ExternalLink, Calendar, Clock, User } from 'lucide-react';
 
 interface TrackCardProps {
   track: Track;
@@ -13,16 +13,17 @@ export default function TrackCard({ track }: TrackCardProps) {
 
   const handleError = () => {
     if (errorStep === 0) {
-      // Try middle fallback (www.bandlab.com API v1.3 / revision cover endpoint)
       setErrorStep(1);
-      setImgSrc(`https://www.bandlab.com/api/v1.3/revisions/${track.revisionId}/cover`);
+      if (imgSrc !== ARTIST_PROFILE_AVATAR) {
+        setImgSrc(ARTIST_PROFILE_AVATAR);
+      } else {
+        setImgSrc(STARS_COVER_URL);
+      }
     } else if (errorStep === 1) {
-      // Try second middle fallback
       setErrorStep(2);
-      setImgSrc(`https://www.bandlab.com/revisions/${track.revisionId}/cover.jpg`);
+      setImgSrc(STARS_COVER_URL);
     } else {
-      // Final fallback: Amber/burgundy gradient tile with track title / monogram
-      setErrorStep(3);
+      setErrorStep(3); // Hide img after last fallback, never show gradient
     }
   };
 
@@ -39,13 +40,7 @@ export default function TrackCard({ track }: TrackCardProps) {
               className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500"
               onError={handleError}
             />
-          ) : (
-            <div className="absolute inset-0 bg-gradient-to-br from-[#6E1423] via-[#171514] to-[#E8A33D]/30 flex flex-col items-center justify-center p-4 text-center">
-              <Disc className="w-8 h-8 text-[#E8A33D] mb-1 animate-pulse" />
-              <span className="font-display text-lg font-700 text-[#F5F0ED] tracking-wide line-clamp-1">{track.title}</span>
-              <span className="text-[10px] font-mono text-[#E8A33D] uppercase tracking-widest mt-0.5">LUHH SAVO</span>
-            </div>
-          )}
+          ) : null}
 
           {/* Plays Badge */}
           <div className="absolute top-3 right-3 z-10 bg-[#0E0D0C]/85 backdrop-blur-md px-2.5 py-1 rounded-[4px] border border-[#32302F] text-xs font-mono text-[#E8A33D]">

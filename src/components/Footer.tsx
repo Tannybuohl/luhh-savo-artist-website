@@ -6,6 +6,14 @@ interface FooterProps {
 }
 
 export default function Footer({ onRouteChange }: FooterProps) {
+  const handleBookClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onRouteChange('home');
+    setTimeout(() => {
+      document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  };
+
   return (
     <footer className="bg-[#121110] border-t border-[#32302F] pt-16 pb-12 text-[#CAC6C3]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
@@ -48,6 +56,11 @@ export default function Footer({ onRouteChange }: FooterProps) {
               <li>
                 <a href="#/connect" onClick={() => onRouteChange('connect')} className="hover:text-[#E8A33D] transition-colors">
                   Connect & FAQ
+                </a>
+              </li>
+              <li>
+                <a href="#book" onClick={handleBookClick} className="hover:text-[#E8A33D] transition-colors font-semibold text-[#E8A33D]">
+                  Book Luhh Savo
                 </a>
               </li>
             </ul>
