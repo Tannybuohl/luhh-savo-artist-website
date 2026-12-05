@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TRACKS, PLATFORMS, ARTIST_PROFILE_AVATAR } from '../data/tracks';
 import TrackCard from '../components/TrackCard';
-import { ExternalLink, Shield, Radio, Flame, Heart, Compass, ArrowRight, Calendar, Clock } from 'lucide-react';
+import { ExternalLink, Shield, Radio, Flame, Heart, Compass, ArrowRight, Calendar, Clock, Disc } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -17,6 +17,11 @@ export default function Home({ onRouteChange }: HomeProps) {
   const featuredStars = TRACKS.find(t => t.title === 'Stars') || TRACKS[1];
   const heroRef = useRef<HTMLDivElement>(null);
   const marqueeTitles = TRACKS.map(t => t.title);
+
+  const [portraitErrorStep, setPortraitErrorStep] = useState(0);
+  const [portraitSrc, setPortraitSrc] = useState(ARTIST_PROFILE_AVATAR);
+  const [sweaterErrorStep, setSweaterErrorStep] = useState(0);
+  const [sweaterSrc, setSweaterSrc] = useState(featuredSweater.coverUrl);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -79,6 +84,12 @@ export default function Home({ onRouteChange }: HomeProps) {
         {/* Pulsing Amber Streetlight Glow */}
         <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] bg-[#E8A33D]/15 rounded-full blur-[140px] pointer-events-none animate-pulse duration-3000" />
 
+        <div className="absolute top-10 right-10 opacity-10 pointer-events-none hidden lg:block">
+          <div className="w-64 h-64 border-4 border-[#E8A33D] rounded-full flex items-center justify-center">
+            <Shield className="w-32 h-32 text-[#E8A33D]" />
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
@@ -123,19 +134,31 @@ export default function Home({ onRouteChange }: HomeProps) {
             </div>
           </div>
 
-          {/* Real Artist Photo Tile (BandLab Profile Portrait) */}
+          {/* Real Artist Photo Tile (BandLab Profile Portrait) with 3-Tier Fallback */}
           <div className="lg:col-span-5">
             <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 space-y-4 shadow-2xl relative overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-t from-[#0E0D0C] via-transparent to-transparent opacity-60 z-10 pointer-events-none" />
-              <div className="aspect-square rounded-[6px] overflow-hidden border border-[#32302F] relative">
-                <img
-                  src={ARTIST_PROFILE_AVATAR}
-                  alt="Luhh Savo Portrait"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = "https://song-file-cdn.bandlab.com/uploads/posts/18/8c/188c6e21-7ce0-ec11-b656-2818783151a1_preview.jpg";
-                  }}
-                />
+              <div className="aspect-square rounded-[6px] overflow-hidden border border-[#32302F] relative bg-[#1D1B1A]">
+                {portraitErrorStep < 2 ? (
+                  <img
+                    src={portraitSrc}
+                    alt="Luhh Savo Portrait"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    onError={() => {
+                      if (portraitErrorStep === 0) {
+                        setPortraitErrorStep(1);
+                        setPortraitSrc(`https://www.bandlab.com/api/v1.3/authors/75/a3/75a3e198-33b0-4ab9-a6e4-f76738524c42/avatar`);
+                      } else {
+                        setPortraitErrorStep(2);
+                      }
+                    }}
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#6E1423] via-[#171514] to-[#E8A33D]/40 flex flex-col items-center justify-center p-6 text-center">
+                    <span className="font-display text-4xl font-800 text-[#F5F0ED] tracking-wider mb-1">LUHH SAVO</span>
+                    <span className="text-xs font-mono text-[#E8A33D] uppercase tracking-widest">Dallas, TX &middot; Vocalist</span>
+                  </div>
+                )}
               </div>
               <div className="flex items-center justify-between relative z-20 pt-2">
                 <div>
@@ -178,15 +201,28 @@ export default function Home({ onRouteChange }: HomeProps) {
         </div>
 
         <div className="bg-[#171514] border border-[#32302F] rounded-[8px] p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
-          <div className="lg:col-span-5 aspect-video lg:aspect-square bg-[#1D1B1A] rounded-[6px] overflow-hidden border border-[#32302F]">
-            <img
-              src={featuredSweater.coverUrl}
-              alt="Sweater weather cover"
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = ARTIST_PROFILE_AVATAR;
-              }}
-            />
+          <div className="lg:col-span-5 aspect-video lg:aspect-square bg-[#1D1B1A] rounded-[6px] overflow-hidden border border-[#32302F] relative">
+            {sweaterErrorStep < 2 ? (
+              <img
+                src={sweaterSrc}
+                alt="Sweater weather cover"
+                className="w-full h-full object-cover"
+                onError={() => {
+                  if (sweaterErrorStep === 0) {
+                    setSweaterErrorStep(1);
+                    setSweaterSrc(`https://www.bandlab.com/api/v1.3/revisions/${featuredSweater.revisionId}/cover`);
+                  } else {
+                    setSweaterErrorStep(2);
+                  }
+                }}
+              />
+            ) : (
+              <div className="absolute inset-0 bg-gradient-to-br from-[#6E1423] via-[#171514] to-[#E8A33D]/40 flex flex-col items-center justify-center p-6 text-center">
+                <Disc className="w-10 h-10 text-[#E8A33D] mb-2 animate-pulse" />
+                <span className="font-display text-2xl font-700 text-[#F5F0ED]">{featuredSweater.title}</span>
+                <span className="text-xs font-mono text-[#E8A33D] mt-1">LUHH SAVO</span>
+              </div>
+            )}
           </div>
 
           <div className="lg:col-span-7 space-y-6">

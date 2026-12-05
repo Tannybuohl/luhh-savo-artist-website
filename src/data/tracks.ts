@@ -567,7 +567,7 @@ export const TRACKS: Track[] = [
     revisionId: "ebacdbd1-7e97-ef11-8474-6045bd375453", 
     collaborator: "PapaFrost", 
     hasCustomArt: false,
-    coverUrl: "https://song-file-cdn.bandlab.com/revisions/ebacdbd1-7e97-ef11-8474-6045bd375453/cover.jpg"
+    coverUrl: "https://song-file-cdn.bandlab.com/revisions/ebacdbd1-7e97-ef11-8474-6045bd36e0d9/cover.jpg"
   },
 ];
 
@@ -582,7 +582,7 @@ export const UNLISTED_TRACKS: UnreleasedTrack[] = [
 export const PLATFORMS = {
   bandlab: { name: "BandLab", url: "https://www.bandlab.com/ngesavo", handle: "@ngesavo", followers: "128", since: "Apr 2022", primary: true },
   spotify: { name: "Spotify", url: "https://open.spotify.com/artist/6WjO1kzIYW5Ij5wnRjMISC", handle: "Luhh Savo" },
-  appleMusic: { name: "Apple Music", url: "https://music.apple.com/us/artist/luhh-savo/1867267714", handle: "Luhh Savo" },
+  appleMusic: { name: "Apple Music", url: "https://music.apple.com/us/album/pretty-girls-r-evil-feat-luhh-savo/1867267814?i=1867267815", handle: "Luhh Savo" },
   tiktok: { name: "TikTok", url: "https://www.tiktok.com/@ngesavo", handle: "@ngesavo", followers: "1,669", videos: "12" },
   instagram: { name: "Instagram", url: "https://www.instagram.com/luhhsavo", handle: "@luhhsavo" }
 };
